@@ -282,10 +282,11 @@ def generate_divider():
     return svg
 
 # ---------------------------------------------------------------------------
-# 3. projects-grid.svg (850x230)
+# ---------------------------------------------------------------------------
+# 3. projects-grid.svg (850x240)
 # ---------------------------------------------------------------------------
 def generate_projects_grid():
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 230" width="850" height="230">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 240" width="850" height="240">
   <defs>
     <!-- Card surface gradients -->
     <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -299,9 +300,14 @@ def generate_projects_grid():
       <stop offset="40%" stop-color="#a855f7" stop-opacity="0.8" />
       <stop offset="100%" stop-color="#26203a" stop-opacity="0.2" />
     </linearGradient>
-    <linearGradient id="top-glow-right" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="top-glow-center" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#26203a" stop-opacity="0.2" />
       <stop offset="40%" stop-color="#8b5cf6" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#26203a" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="top-glow-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#26203a" stop-opacity="0.2" />
+      <stop offset="40%" stop-color="#c4b5fd" stop-opacity="0.8" />
       <stop offset="100%" stop-color="#26203a" stop-opacity="0.2" />
     </linearGradient>
   </defs>
@@ -317,111 +323,172 @@ def generate_projects_grid():
       50% {{ opacity: 0.15; transform: scale(2.3); }}
     }}
     .pulse-purple {{
-      transform-origin: 36px 197px;
+      transform-origin: 28.5px 207px;
       animation: pulse-aura 2.4s ease-in-out infinite;
     }}
     .pulse-violet {{
-      transform-origin: 471px 197px;
+      transform-origin: 317.5px 207px;
       animation: pulse-aura 2.4s ease-in-out infinite 0.6s;
+    }}
+    .pulse-lilac {{
+      transform-origin: 606.5px 207px;
+      animation: pulse-aura 2.4s ease-in-out infinite 1.2s;
     }}
   </style>
 
   <!-- ==================== LEFT CARD: ECLIPSE ==================== -->
   <g id="card-eclipse">
-    <!-- Card Surface (414x229) with 1px border -->
-    <rect x="0.5" y="0.5" width="414" height="229" rx="8" fill="url(#card-bg)" stroke="#26203a" stroke-width="1" />
+    <!-- Card Surface (271x239) with 1px border -->
+    <rect x="0.5" y="0.5" width="271" height="239" rx="8" fill="url(#card-bg)" stroke="#26203a" stroke-width="1" />
     <!-- 1px Top Glow Highlight -->
-    <line x1="20" y1="1" x2="394" y2="1" stroke="url(#top-glow-left)" stroke-width="1.2" />
+    <line x1="16.5" y1="1" x2="255.5" y2="1" stroke="url(#top-glow-left)" stroke-width="1.2" />
 
     <!-- Subtle watermark background arc -->
-    <path d="M 330 30 A 80 80 0 0 1 400 130" fill="none" stroke="#8b5cf6" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 6" />
+    <path d="M 206 24 A 65 65 0 0 1 262 110" fill="none" stroke="#8b5cf6" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 6" />
 
     <!-- Vector Icon Badge Container -->
-    <rect x="24" y="24" width="44" height="44" rx="8" fill="#1b162b" stroke="#3d3261" stroke-width="1" />
-    
+    <rect x="18.5" y="22" width="40" height="40" rx="8" fill="#1b162b" stroke="#3d3261" stroke-width="1" />
+
     <!-- Vector Logo: Crescent / Eclipsed Moon + Sharp 4-point Star -->
-    <g transform="translate(24, 24)">
+    <g transform="translate(18.5, 22)">
       <!-- Crescent moon vector -->
-      <path d="M 22 10 A 11 11 0 1 0 33 22 A 8.8 8.8 0 1 1 22 10 Z" fill="#c4b5fd" />
+      <path d="M 20 9 A 10 10 0 1 0 30 20 A 8 8 0 1 1 20 9 Z" fill="#c4b5fd" />
       <!-- Sharp 4-point star in crest opening -->
-      <path d="{star_path(29, 14, 5.5)}" fill="#a855f7" />
+      <path d="{star_path(26.5, 13, 5)}" fill="#a855f7" />
     </g>
 
     <!-- Card Title -->
-    <text x="80" y="44" class="font-serif" font-size="20" font-weight="700" fill="#f3e8ff" letter-spacing="2.2">ECLIPSE</text>
+    <text x="68.5" y="40" class="font-serif" font-size="17.5" font-weight="700" fill="#f3e8ff" letter-spacing="1.8">ECLIPSE</text>
 
     <!-- Tech Tag Pill: RUST / EGUI -->
-    <rect x="80" y="52" width="94" height="19" rx="4" fill="#1d1633" stroke="#3d3261" stroke-width="1" />
-    <text x="127" y="65" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="#c4b5fd" letter-spacing="0.8">RUST / EGUI</text>
+    <rect x="68.5" y="48" width="88" height="18" rx="4" fill="#1d1633" stroke="#3d3261" stroke-width="1" />
+    <text x="112.5" y="60.5" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="#c4b5fd" letter-spacing="0.7">RUST / EGUI</text>
 
-    <!-- Description (3 clean lines) -->
-    <text x="24" y="106" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">Cross-platform desktop music player with lossless</text>
-    <text x="24" y="126" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">multi-format audio extraction, synchronized lyrics,</text>
-    <text x="24" y="146" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">and custom dark themes.</text>
+    <!-- Description (4 clean lines) -->
+    <text x="18.5" y="94" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">Cross-platform desktop music player</text>
+    <text x="18.5" y="113" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">with lossless multi-format audio</text>
+    <text x="18.5" y="132" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">extraction, synchronized lyrics,</text>
+    <text x="18.5" y="151" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">and custom dark themes.</text>
 
     <!-- Bottom Status Line Separator -->
-    <line x1="24" y1="173" x2="390" y2="173" stroke="#221c33" stroke-width="1" />
+    <line x1="18.5" y1="182" x2="253.5" y2="182" stroke="#221c33" stroke-width="1" />
 
     <!-- Status Indicator: Animated pulsing purple dot -->
-    <circle cx="36" cy="197" r="4" fill="#a855f7" class="pulse-purple" />
-    <circle cx="36" cy="197" r="3.2" fill="#a855f7" />
+    <circle cx="28.5" cy="207" r="4" fill="#a855f7" class="pulse-purple" />
+    <circle cx="28.5" cy="207" r="3.2" fill="#a855f7" />
 
     <!-- Status text -->
-    <text x="50" y="201" class="font-mono" font-size="10" font-weight="700" fill="#c4b5fd" letter-spacing="1.4">ACTIVE DEVELOPMENT</text>
+    <text x="41.5" y="210.5" class="font-mono" font-size="9.5" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">ACTIVE DEVELOPMENT</text>
 
     <!-- Right side decorative star -->
-    <path d="{star_path(382, 197, 4)}" fill="#8b5cf6" opacity="0.7" />
+    <path d="{star_path(246.5, 207, 3.8)}" fill="#8b5cf6" opacity="0.7" />
   </g>
 
-  <!-- ==================== RIGHT CARD: VESPER ==================== -->
+  <!-- ==================== CENTER CARD: VESPER ==================== -->
   <g id="card-vesper">
-    <!-- Card Surface (414x229) with 1px border -->
-    <rect x="435.5" y="0.5" width="414" height="229" rx="8" fill="url(#card-bg)" stroke="#26203a" stroke-width="1" />
+    <!-- Card Surface (271x239) with 1px border -->
+    <rect x="289.5" y="0.5" width="271" height="239" rx="8" fill="url(#card-bg)" stroke="#26203a" stroke-width="1" />
     <!-- 1px Top Glow Highlight -->
-    <line x1="455" y1="1" x2="829" y2="1" stroke="url(#top-glow-right)" stroke-width="1.2" />
+    <line x1="305.5" y1="1" x2="544.5" y2="1" stroke="url(#top-glow-center)" stroke-width="1.2" />
 
     <!-- Subtle watermark background arc -->
-    <path d="M 765 30 A 80 80 0 0 1 835 130" fill="none" stroke="#c4b5fd" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 6" />
+    <path d="M 495 24 A 65 65 0 0 1 551 110" fill="none" stroke="#c4b5fd" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 6" />
 
     <!-- Vector Icon Badge Container -->
-    <rect x="459" y="24" width="44" height="44" rx="8" fill="#1b162b" stroke="#3d3261" stroke-width="1" />
+    <rect x="307.5" y="22" width="40" height="40" rx="8" fill="#1b162b" stroke="#3d3261" stroke-width="1" />
 
     <!-- Vector Logo: Evening Star with outer rays inside minimal frame -->
-    <g transform="translate(459, 24)">
+    <g transform="translate(307.5, 22)">
       <!-- Outer diamond frame -->
-      <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#3d3261" stroke-width="1" stroke-dasharray="2 3" />
+      <rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="#3d3261" stroke-width="1" stroke-dasharray="2 3" />
       <!-- Secondary 45-degree ray star -->
-      <path d="{diamond_path(22, 22, 7.5)}" fill="#8b5cf6" opacity="0.85" />
+      <path d="{diamond_path(20, 20, 6.8)}" fill="#8b5cf6" opacity="0.85" />
       <!-- Primary 4-point evening star -->
-      <path d="{star_path(22, 22, 11)}" fill="#c4b5fd" />
+      <path d="{star_path(20, 20, 10)}" fill="#c4b5fd" />
       <!-- Center starlight core -->
-      <circle cx="22" cy="22" r="1.8" fill="#ffffff" />
+      <circle cx="20" cy="20" r="1.6" fill="#ffffff" />
     </g>
 
     <!-- Card Title -->
-    <text x="515" y="44" class="font-serif" font-size="20" font-weight="700" fill="#f3e8ff" letter-spacing="2.2">VESPER</text>
+    <text x="357.5" y="40" class="font-serif" font-size="17.5" font-weight="700" fill="#f3e8ff" letter-spacing="1.8">VESPER</text>
 
     <!-- Tech Tag Pill: RUST / LIBMPV -->
-    <rect x="515" y="52" width="108" height="19" rx="4" fill="#1d1633" stroke="#3d3261" stroke-width="1" />
-    <text x="569" y="65" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="#c4b5fd" letter-spacing="0.8">RUST / LIBMPV</text>
+    <rect x="357.5" y="48" width="102" height="18" rx="4" fill="#1d1633" stroke="#3d3261" stroke-width="1" />
+    <text x="408.5" y="60.5" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="#c4b5fd" letter-spacing="0.7">RUST / LIBMPV</text>
 
     <!-- Description (3 clean lines) -->
-    <text x="459" y="106" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">Lightweight native Windows media player,</text>
-    <text x="459" y="126" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">subtitle extractor, and custom hybrid video</text>
-    <text x="459" y="146" class="font-sans" font-size="12" fill="#94a3b8" letter-spacing="0.1">codec pipeline.</text>
+    <text x="307.5" y="94" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">Lightweight native Windows media</text>
+    <text x="307.5" y="113" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">player, subtitle extractor, and</text>
+    <text x="307.5" y="132" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">custom hybrid video codec pipeline.</text>
 
     <!-- Bottom Status Line Separator -->
-    <line x1="459" y1="173" x2="825" y2="173" stroke="#221c33" stroke-width="1" />
+    <line x1="307.5" y1="182" x2="542.5" y2="182" stroke="#221c33" stroke-width="1" />
 
     <!-- Status Indicator: Animated pulsing violet dot -->
-    <circle cx="471" cy="197" r="4" fill="#8b5cf6" class="pulse-violet" />
-    <circle cx="471" cy="197" r="3.2" fill="#8b5cf6" />
+    <circle cx="317.5" cy="207" r="4" fill="#8b5cf6" class="pulse-violet" />
+    <circle cx="317.5" cy="207" r="3.2" fill="#8b5cf6" />
 
     <!-- Status text -->
-    <text x="485" y="201" class="font-mono" font-size="10" font-weight="700" fill="#c4b5fd" letter-spacing="1.4">ACTIVE DEVELOPMENT</text>
+    <text x="330.5" y="210.5" class="font-mono" font-size="9.5" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">ACTIVE DEVELOPMENT</text>
 
     <!-- Right side decorative star -->
-    <path d="{star_path(817, 197, 4)}" fill="#a855f7" opacity="0.7" />
+    <path d="{star_path(535.5, 207, 3.8)}" fill="#a855f7" opacity="0.7" />
+  </g>
+
+  <!-- ==================== RIGHT CARD: SOLSTICE ==================== -->
+  <g id="card-solstice">
+    <!-- Card Surface (271x239) with 1px border -->
+    <rect x="578.5" y="0.5" width="271" height="239" rx="8" fill="url(#card-bg)" stroke="#26203a" stroke-width="1" />
+    <!-- 1px Top Glow Highlight -->
+    <line x1="594.5" y1="1" x2="833.5" y2="1" stroke="url(#top-glow-right)" stroke-width="1.2" />
+
+    <!-- Subtle watermark background arc -->
+    <path d="M 784 24 A 65 65 0 0 1 840 110" fill="none" stroke="#a855f7" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 6" />
+
+    <!-- Vector Icon Badge Container -->
+    <rect x="596.5" y="22" width="40" height="40" rx="8" fill="#1b162b" stroke="#3d3261" stroke-width="1" />
+
+    <!-- Vector Logo: Celestial Solstice Sun -->
+    <g transform="translate(596.5, 22)">
+      <!-- Outer dashed orbital ring -->
+      <circle cx="20" cy="20" r="13.5" fill="none" stroke="#3d3261" stroke-width="1" stroke-dasharray="2 3" />
+      <!-- Diagonal secondary rays -->
+      <line x1="14.7" y1="14.7" x2="12.6" y2="12.6" stroke="#8b5cf6" stroke-width="1.3" stroke-linecap="round" />
+      <line x1="25.3" y1="14.7" x2="27.4" y2="12.6" stroke="#8b5cf6" stroke-width="1.3" stroke-linecap="round" />
+      <line x1="14.7" y1="25.3" x2="12.6" y2="27.4" stroke="#8b5cf6" stroke-width="1.3" stroke-linecap="round" />
+      <line x1="25.3" y1="25.3" x2="27.4" y2="27.4" stroke="#8b5cf6" stroke-width="1.3" stroke-linecap="round" />
+      <!-- Cardinal 4-point solar flare star -->
+      <path d="{star_path(20, 20, 11.5)}" fill="#a855f7" opacity="0.85" />
+      <!-- Solstice sun disc &amp; core -->
+      <circle cx="20" cy="20" r="5.2" fill="#c4b5fd" />
+      <circle cx="20" cy="20" r="2.0" fill="#f3e8ff" />
+    </g>
+
+    <!-- Card Title -->
+    <text x="646.5" y="40" class="font-serif" font-size="17.5" font-weight="700" fill="#f3e8ff" letter-spacing="1.8">SOLSTICE</text>
+
+    <!-- Tech Tag Pill: RUST / ICED -->
+    <rect x="646.5" y="48" width="88" height="18" rx="4" fill="#1d1633" stroke="#3d3261" stroke-width="1" />
+    <text x="690.5" y="60.5" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="#c4b5fd" letter-spacing="0.7">RUST / ICED</text>
+
+    <!-- Description (4 clean lines) -->
+    <text x="596.5" y="94" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">Pure-Rust desktop manga &amp; comic</text>
+    <text x="596.5" y="113" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">reader with multi-source streaming,</text>
+    <text x="596.5" y="132" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">local CBZ/EPUB library, and zero</text>
+    <text x="596.5" y="151" class="font-sans" font-size="11.5" fill="#94a3b8" letter-spacing="0.1">WebView overhead.</text>
+
+    <!-- Bottom Status Line Separator -->
+    <line x1="596.5" y1="182" x2="831.5" y2="182" stroke="#221c33" stroke-width="1" />
+
+    <!-- Status Indicator: Animated pulsing lilac dot -->
+    <circle cx="606.5" cy="207" r="4" fill="#c4b5fd" class="pulse-lilac" />
+    <circle cx="606.5" cy="207" r="3.2" fill="#c4b5fd" />
+
+    <!-- Status text -->
+    <text x="619.5" y="210.5" class="font-mono" font-size="9.5" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">ACTIVE DEVELOPMENT</text>
+
+    <!-- Right side decorative star -->
+    <path d="{star_path(824.5, 207, 3.8)}" fill="#c4b5fd" opacity="0.7" />
   </g>
 </svg>"""
     return svg
@@ -489,6 +556,40 @@ def generate_btn_vesper():
 
   <!-- Right Mini Vector Icon: Diagonal External Link Arrow (#c4b5fd) -->
   <path d="M 195 23 L 202 16 M 197 16 L 202 16 L 202 21" fill="none" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>"""
+    return svg
+
+# ---------------------------------------------------------------------------
+# 5b. btn-solstice.svg (240x40)
+# ---------------------------------------------------------------------------
+def generate_btn_solstice():
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" width="240" height="40">
+  <defs>
+    <linearGradient id="btn-bg-solstice" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181427" />
+      <stop offset="100%" stop-color="#110e1a" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-mono {{ font-family: 'Consolas', 'JetBrains Mono', monospace; }}
+  </style>
+
+  <!-- Button Card Surface (240x40) -->
+  <rect x="1" y="1" width="238" height="38" rx="5" fill="url(#btn-bg-solstice)" stroke="#3d3261" stroke-width="1" />
+
+  <!-- Subtle Top Highlight Line -->
+  <line x1="8" y1="2" x2="232" y2="2" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Left Mini Vector Icon: Celestial Solstice Sun -->
+  <path d="{star_path(24, 20, 6)}" fill="#a855f7" opacity="0.85" />
+  <circle cx="24" cy="20" r="2.8" fill="#c4b5fd" />
+
+  <!-- Label Text -->
+  <text x="38" y="24" class="font-mono" font-size="11" font-weight="700" fill="#e2e8f0" letter-spacing="1.3">SOLSTICE REPOSITORY</text>
+
+  <!-- Right Mini Vector Icon: Diagonal External Link Arrow (#c4b5fd) -->
+  <path d="M 206 23 L 213 16 M 208 16 L 213 16 L 213 21" fill="none" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>"""
     return svg
 
@@ -596,16 +697,20 @@ def generate_readme():
 </p>
 
 <p align="center">
-  <img src="./assets/projects-grid.svg" alt="Featured Constellations: Eclipse &amp; Vesper" width="100%" />
+  <img src="./assets/projects-grid.svg" alt="Featured Constellations: Eclipse, Vesper &amp; Solstice" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://github.com/Caly-sys/Eclipse">
     <img src="./assets/btn-eclipse.svg" alt="Eclipse Repository" height="40" />
   </a>
-  &nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;
   <a href="https://github.com/Caly-sys/vesper">
     <img src="./assets/btn-vesper.svg" alt="Vesper Repository" height="40" />
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/Caly-sys/Solstice">
+    <img src="./assets/btn-solstice.svg" alt="Solstice Repository" height="40" />
   </a>
 </p>
 
@@ -633,6 +738,7 @@ def main():
         os.path.join(assets_dir, "projects-grid.svg"): generate_projects_grid(),
         os.path.join(assets_dir, "btn-eclipse.svg"): generate_btn_eclipse(),
         os.path.join(assets_dir, "btn-vesper.svg"): generate_btn_vesper(),
+        os.path.join(assets_dir, "btn-solstice.svg"): generate_btn_solstice(),
         os.path.join(assets_dir, "stack-footer.svg"): generate_stack_footer(),
         os.path.join(repo_dir, "README.md"): generate_readme(),
     }
